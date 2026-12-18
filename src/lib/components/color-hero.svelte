@@ -1,66 +1,16 @@
-<script>
-	import { enhance } from '$app/forms';
-	import { getRandomPrompt } from '$lib/client/colors';
-	import SubmitButton from './submit-button.svelte';
-
-	let { totalSubmissions = 0, form: formResult = null } = $props();
-
-	let pickedColor = $state('#ffffff');
-	let prompt = $state('');
-	let isSubmitting = $state(false);
-
-	$effect(() => {
-		prompt = getRandomPrompt();
-	});
-</script>
-
-<form
-	method="POST"
-	action="?/submitColor"
-	use:enhance={() => {
-		isSubmitting = true;
-
-		return async ({ update, result }) => {
-			isSubmitting = false;
-			await update();
-
-			if (result.type === 'success') {
-				prompt = getRandomPrompt();
-				pickedColor = '#ffffff';
-			}
-		};
-	}}
-	class="mt-24 mb-8 flex w-full flex-col items-center justify-center"
->
-	<input type="hidden" name="prompt" value={prompt} />
-	<input type="hidden" name="value" value={pickedColor} />
-
-	<h1 class="text-6xl leading-0 tracking-wide text-mauve-400">Give me</h1>
-	<h1 class="text-8xl tracking-wider" style:color={pickedColor}>{prompt}</h1>
-	<p class="mb-6 text-xl leading-0 text-mauve-600">
-		Total Submissions: {totalSubmissions}
+<div class="mt-24 mb-8 flex w-full flex-col items-center justify-center text-center">
+	<h1 class="text-6xl leading-none tracking-wide text-mauve-400">Submissions are</h1>
+	<h1 class="text-8xl tracking-wider text-mauve-100">Completed</h1>
+	<p class="mt-4 max-w-xl text-2xl text-mauve-400">
+		Thank you to everyone who participated! The palette is finalized and
+		available for you here.
 	</p>
 
-	<div class="my-4 h-64 w-64">
-		<!-- the actual color picker -->
-		<input
-			type="color"
-			name="color"
-			id="colorInput"
-			aria-label="Pick a color"
-			class="h-full w-full cursor-pointer border-none outline-none"
-			bind:value={pickedColor}
-			style:box-shadow="0 0 64px color-mix(in srgb, {pickedColor} 50%, transparent)"
-		/>
-
-		<!-- color code display -->
-		<p
-			class="-translate-y-10 text-center text-xl"
-			style:color="color-mix(in srgb, {pickedColor} 30%, black)"
-		>
-			{pickedColor}
-		</p>
-	</div>
-
-	<SubmitButton color={pickedColor} loading={isSubmitting} />
-</form>
+	<a
+		href="/ZNWCom.pal"
+		download="ZNWCom.pal"
+		class="my-8 inline-block cursor-pointer border-4 border-mauve-400 bg-mauve-100 px-12 py-3 text-2xl font-bold tracking-wider text-mauve-950 uppercase shadow-[6px_6px_0_0_var(--color-mauve-700)] transition-all duration-75 hover:bg-white active:translate-x-1 active:translate-y-1 active:shadow-[0px_0px_0_0_var(--color-mauve-700)]"
+	>
+		Download ZNWCom.pal
+	</a>
+</div>
