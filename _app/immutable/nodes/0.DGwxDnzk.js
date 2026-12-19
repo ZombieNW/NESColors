@@ -1,0 +1,1 @@
+import"../chunks/xihTtKlq.js";import{B as e,E as t,O as n,S as r,c as i,h as a,m as o,p as s,u as c}from"../chunks/LnpQ-cX5.js";var l=e({prerender:()=>!0}),u=a(`<link rel="icon" href="/icon.png"/>`);function d(e,a){var l=o();i(`12qhfyh`,e=>{var n=u();r(()=>{t.title=`NES Community Palette`}),s(e,n)});var d=n(l);c(d,()=>a.children),s(e,l)}export{d as component,l as universal};
